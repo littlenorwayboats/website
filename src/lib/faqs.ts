@@ -39,7 +39,7 @@
         {
           question: "How many passengers are allowed?",
           answer:
-            "Up to 10 guests aboard, including the driver and any children. Capacity is set for comfort and Coast Guard rules — little Vikings count as passengers too.",
+            "We cannot accept more than 10 passengers aboard — that cap is set by U.S. Coast Guard (USCG) regulations, not by choice. The limit includes everyone on board: the driver, adults, children, and infants. Little Vikings count as passengers too.",
         },
         {
           question: "Is there an age limit to be a passenger?",
@@ -51,6 +51,7 @@
           answer:
             "We love dogs — truly — but only service dogs are allowed aboard the longship. Please let us know when you book so we can ready the deck for your companion.",
         },
+      
       ],
     },
     {
@@ -153,6 +154,12 @@
           question: "What is the weather cancellation policy?",
           answer:
             "If wind or visibility makes the harbor unsafe, we will contact you. When we cancel for weather, you can reschedule or receive a full refund at no extra charge. No weather refund unless our crew reaches out first. We may also cancel on the spot if we deem any passenger unable to safely operate the boat — for example, if they cannot understand the safety instructions or are not sober.",
+        },
+        {
+          question: "What if it rains?",
+          answer:
+            "The cabin is weatherproof so passengers will stay dry even during a heavy downpour. Heavy rain does limit visibility so we do honor cancellation requests if the conditions are unsafe."
+          
         },
       ],
     },

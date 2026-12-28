@@ -3,15 +3,39 @@ import { OptimizedImage } from "./OptimizedImage";
 const photos = [
   {
     src: "/images/gallery/mount-rainier-from-liberty-bay.jpg",
-    alt: "Mount Rainier from Liberty Bay",
+    alt: "Mount Rainier visible across Liberty Bay on a cloudy day",
+  },
+  {
+    src: "/images/gallery/little-norway-boat-mount-rainier-liberty-bay.jpg",
+    alt: "Little Norway electric tour boat with a red canopy cruising Liberty Bay with Mount Rainier and Poulsbo Marina in the background",
+  },
+  {
+    src: "/images/gallery/little-norway-boat-poulsbo-waterfront.jpg",
+    alt: "Little Norway boat tour on Poulsbo waterfront with downtown Poulsbo, the marina, and sailboats in the background",
+  },
+  {
+    src: "/images/gallery/little-norway-viking-boat-marina-sunny-day.jpg",
+    alt: "Viking-style Little Norway electric boat with colorful shields cruising Poulsbo Marina on a sunny day",
+  },
+  {
+    src: "/images/gallery/little-norway-family-viking-boat-tour.jpg",
+    alt: "Family on a Little Norway harbor tour with a child in a Viking helmet aboard the red-canopy electric boat",
+  },
+  {
+    src: "/images/gallery/little-norway-boat-cruise-liberty-bay.jpg",
+    alt: "Little Norway sightseeing boat crossing Liberty Bay with forested shoreline under a cloudy sky",
+  },
+  {
+    src: "/images/gallery/little-norway-boat-marina-at-sunset.jpg",
+    alt: "Little Norway electric boat leaving Poulsbo Marina at sunset with sailboat masts and sun rays through the clouds",
   },
   {
     src: "/images/gallery/group-cruise-with-toddlers.jpg",
-    alt: "Group cruise with toddlers",
+    alt: "Families with toddlers enjoying a group harbor cruise on Little Norway boats",
   },
   {
     src: "/images/gallery/seal-in-liberty-bay.jpg",
-    alt: "Seal in Liberty Bay",
+    alt: "Harbor seal swimming in Liberty Bay near Poulsbo",
   },
 ];
 

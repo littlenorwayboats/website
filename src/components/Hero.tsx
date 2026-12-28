@@ -1,31 +1,64 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { bookingHref } from "@/lib/nav";
 import { withBasePath } from "@/lib/paths";
 import { LaunchBanner } from "./LaunchBanner";
 import { HeroParallax } from "./HeroParallax";
 import { OptimizedImage } from "./OptimizedImage";
+import { useHeroVideo } from "./useHeroVideo";
 
-function HeroPhoto({ decorative = false }: { decorative?: boolean }) {
+const PORTRAIT_PHONE = "(max-width: 767px) and (orientation: portrait)";
+
+/** First match wins: portrait crops for phones, then AV1 before the larger H.264. */
+const HERO_VIDEO_SOURCES = [
+  {
+    src: "/videos/hero-portrait.av1.mp4",
+    type: 'video/mp4; codecs="av01.0.08M.08"',
+    media: PORTRAIT_PHONE,
+  },
+  {
+    src: "/videos/hero-portrait.h264.mp4",
+    type: "video/mp4",
+    media: PORTRAIT_PHONE,
+  },
+  {
+    src: "/videos/hero-landscape.av1.mp4",
+    type: 'video/mp4; codecs="av01.0.08M.08"',
+  },
+  { src: "/videos/hero-landscape.h264.mp4", type: "video/mp4" },
+];
+
+/** Opening frame of the video, so playback starts without a visible jump. */
+function HeroPoster({ decorative = false }: { decorative?: boolean }) {
   return (
     <OptimizedImage
-      src="/images/poulsbo.jpg"
+      src="/images/hero-poster.jpg"
       alt={
         decorative
           ? ""
-          : "Poulsbo waterfront reflected in the calm water of Liberty Bay"
+          : "Viking-themed electric boat with a red canopy cruising Liberty Bay in Poulsbo"
       }
       fill
       priority
       className="object-cover object-[center_42%]"
-      sizes="100vw"
+      // Drawn width: a 16:9 frame covering a layer 136% of the hero's height.
+      sizes="max(100vw, 242vh)"
     />
   );
 }
 
 export function Hero({ action }: { action?: ReactNode }) {
   const underlayRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useHeroVideo(videoRef, canvasRef);
+
+  const mediaClassName = `absolute inset-0 h-full w-full object-cover object-[center_42%] transition-opacity duration-500 ${
+    playing ? "opacity-100" : "opacity-0"
+  }`;
 
   return (
     <div className="hero-screen relative">
@@ -33,7 +66,8 @@ export function Hero({ action }: { action?: ReactNode }) {
       <div className="pointer-events-none absolute inset-0 z-0" aria-hidden="true">
         <div className="absolute inset-0 overflow-hidden [transform:translateZ(0)]">
           <div ref={underlayRef} className="hero-image-layer will-change-transform">
-            <HeroPhoto decorative />
+            <HeroPoster decorative />
+            <canvas ref={canvasRef} className={mediaClassName} />
           </div>
         </div>
         <div className="hero-veil absolute inset-0" />
@@ -46,7 +80,26 @@ export function Hero({ action }: { action?: ReactNode }) {
         <HeroParallax
           underlayRef={underlayRef}
           className="hero-legible w-full min-w-0 max-w-full overflow-hidden text-center md:w-[54%] md:pr-6 lg:w-[48%]"
-          image={<HeroPhoto />}
+          image={
+            <>
+              <HeroPoster />
+              <video
+                ref={videoRef}
+                muted
+                loop
+                playsInline
+                preload="none"
+                disablePictureInPicture
+                aria-hidden="true"
+                onPlaying={() => setPlaying(true)}
+                className={mediaClassName}
+              >
+                {HERO_VIDEO_SOURCES.map(({ src, type, media }) => (
+                  <source key={src} src={withBasePath(src)} type={type} media={media} />
+                ))}
+              </video>
+            </>
+          }
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- static export serves SVGs as-is */}
           <img

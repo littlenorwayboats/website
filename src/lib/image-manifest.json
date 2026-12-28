@@ -170,6 +170,59 @@
       1920
     ]
   },
+  "/images/gallery/little-norway-boat-cruise-liberty-bay.jpg": {
+    "width": 768,
+    "height": 1024,
+    "widths": [
+      640,
+      768
+    ]
+  },
+  "/images/gallery/little-norway-boat-marina-at-sunset.jpg": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
+  "/images/gallery/little-norway-boat-mount-rainier-liberty-bay.jpg": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
+  "/images/gallery/little-norway-boat-poulsbo-waterfront.jpg": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
+  "/images/gallery/little-norway-family-viking-boat-tour.jpg": {
+    "width": 1024,
+    "height": 559,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
+  "/images/gallery/little-norway-viking-boat-marina-sunny-day.jpg": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
   "/images/gallery/mount-rainier-from-liberty-bay.jpg": {
     "width": 1920,
     "height": 1440,
@@ -183,6 +236,16 @@
   "/images/gallery/seal-in-liberty-bay.jpg": {
     "width": 1920,
     "height": 1440,
+    "widths": [
+      640,
+      828,
+      1080,
+      1920
+    ]
+  },
+  "/images/hero-poster.jpg": {
+    "width": 1920,
+    "height": 1080,
     "widths": [
       640,
       828,

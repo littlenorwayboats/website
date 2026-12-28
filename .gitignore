@@ -56,3 +56,6 @@ next-env.d.ts
 .vscode/*
 !.vscode/extensions.json
 !.vscode/settings.json
+
+# full-size video master, kept local; encoded versions live in public/videos
+/scripts/assets/*-original.mp4
