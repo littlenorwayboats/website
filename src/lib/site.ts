@@ -29,7 +29,7 @@ export const SITE_GEO = {
 export const INSTAGRAM_URL = "https://www.instagram.com/littlenorwayboats";
 
 export const FACEBOOK_URL =
-  "https://www.facebook.com/people/Little-Norway-Boats/61598441030117/";
+  "https://www.facebook.com/littlenorwayboats";
 
 export const YOUTUBE_URL = "https://www.youtube.com/@LittleNorwayBoats";
 
