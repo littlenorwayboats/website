@@ -160,6 +160,15 @@
       1200
     ]
   },
+  "/images/gallery/family-toast-on-liberty-bay-cruise.jpg": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
   "/images/gallery/group-cruise-with-toddlers.jpg": {
     "width": 1920,
     "height": 1440,
@@ -171,6 +180,14 @@
     ]
   },
   "/images/gallery/little-norway-boat-cruise-liberty-bay.jpg": {
+    "width": 768,
+    "height": 1024,
+    "widths": [
+      640,
+      768
+    ]
+  },
+  "/images/gallery/little-norway-boat-interior-seating.jpg": {
     "width": 768,
     "height": 1024,
     "widths": [
@@ -208,6 +225,15 @@
   "/images/gallery/little-norway-family-viking-boat-tour.jpg": {
     "width": 1024,
     "height": 559,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
+  "/images/gallery/little-norway-viking-boat-at-dock.webp": {
+    "width": 1024,
+    "height": 766,
     "widths": [
       640,
       828,

@@ -10,6 +10,7 @@ import { withBasePath } from "@/lib/paths";
  * Optional frontmatter (flat `key: value` lines between `---` fences):
  *   type: article | note   (default note; articles get their own page at /logbook/<slug>/)
  *   tags: Wildlife, Boating   (comma-separated; filterable on /logbook/; "Pinned" floats to the top and shows on cards only)
+ *   seoTitle (shorter <title> for search results, ideally under 60 characters)
  *   description, image, imageAlt, updated (YYYY-MM-DD), draft (true hides it from builds)
  */
 const LOGBOOK_DIR = path.join(process.cwd(), "content", "logbook");
@@ -25,6 +26,7 @@ export type LogbookEntry = {
   date: string;
   updated?: string;
   title: string;
+  seoTitle?: string;
   description: string;
   tags: string[];
   image?: string;
@@ -34,7 +36,8 @@ export type LogbookEntry = {
 
 export type LogbookArticle = LogbookEntry & { type: "article" };
 
-const LOGBOOK_IMAGE_SIZES = "(min-width: 48rem) 48rem, 100vw";
+/** Rendered width inside the padded article card. */
+export const LOGBOOK_IMAGE_SIZES = "(min-width: 50rem) 43rem, calc(100vw - 5rem)";
 
 const logbookMarked = new Marked();
 logbookMarked.use({
@@ -181,6 +184,7 @@ async function readEntry(file: string): Promise<LogbookEntry | null> {
     date,
     updated: data.updated || undefined,
     title,
+    seoTitle: data.seoTitle || undefined,
     description: data.description || excerptFrom(html),
     tags: parseTags(data.tags),
     image: data.image || undefined,

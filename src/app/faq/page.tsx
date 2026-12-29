@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 import { FaqPageView } from "@/components/FaqPageView";
-import { robotsFor } from "@/lib/preview";
+import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: "Boat Rental FAQ & Policies",
   description:
     "Basics, voyage day details, safety rules, and booking policies for Little Norway Boats rentals on Liberty Bay in Poulsbo.",
   alternates: {
     canonical: "/faq/",
   },
-  robots: robotsFor("/faq"),
+  openGraph: { ...OPEN_GRAPH_DEFAULTS, type: "website", url: "/faq/" },
 };
 
 export default function FAQPage() {

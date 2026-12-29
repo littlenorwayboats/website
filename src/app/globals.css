@@ -49,7 +49,7 @@ body {
 }
 
 .font-hero {
-  font-family: var(--font-hero), var(--font-display);
+  font-family: var(--font-hero), var(--font-alegreya);
 }
 
 .hero-legible {

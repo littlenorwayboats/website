@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getLogbookArticles } from "@/lib/logbook";
 import { logbookArticlePath } from "@/lib/paths";
-import { isIndexablePath } from "@/lib/preview";
 import { absoluteUrl } from "@/lib/site";
 
 export const dynamic = "force-static";
@@ -21,7 +20,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...pages, ...articles]
-    .filter((page) => isIndexablePath(page.path))
-    .map(({ path, ...rest }) => ({ url: absoluteUrl(path), ...rest }));
+  return [...pages, ...articles].map(({ path, ...rest }) => ({
+    url: absoluteUrl(path),
+    ...rest,
+  }));
 }

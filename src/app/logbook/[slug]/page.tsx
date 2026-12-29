@@ -5,13 +5,14 @@ import { JsonLd } from "@/components/JsonLd";
 import { OptimizedImage } from "@/components/OptimizedImage";
 import { socialImage } from "@/lib/images";
 import {
+  LOGBOOK_IMAGE_SIZES,
   formatLogbookDate,
   getLogbookArticle,
   getLogbookArticles,
 } from "@/lib/logbook";
 import { bookingHref } from "@/lib/nav";
 import { logbookArticlePath } from "@/lib/paths";
-import { SITE_LAUNCHED, robotsFor } from "@/lib/preview";
+import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 import { articleJsonLd } from "@/lib/structured-data";
 
 const RELATED_LIMIT = 2;
@@ -42,11 +43,12 @@ export async function generateMetadata({
     : undefined;
 
   return {
-    title: article.title,
+    // No site-name suffix: article titles already fill the space search results show.
+    title: { absolute: article.seoTitle ?? article.title },
     description: article.description,
     alternates: { canonical: path },
-    robots: robotsFor(path),
     openGraph: {
+      ...OPEN_GRAPH_DEFAULTS,
       type: "article",
       url: path,
       title: article.title,
@@ -73,9 +75,6 @@ export default async function LogbookArticlePage({
   const related = (await getLogbookArticles())
     .filter((other) => other.slug !== article.slug)
     .slice(0, RELATED_LIMIT);
-  const cta = SITE_LAUNCHED
-    ? { href: bookingHref, label: "Book a voyage" }
-    : { href: "/#signup", label: "Get launch updates" };
 
   return (
     <main
@@ -122,7 +121,7 @@ export default async function LogbookArticlePage({
           <OptimizedImage
             src={article.image}
             alt={article.imageAlt ?? ""}
-            sizes="(min-width: 48rem) 48rem, 100vw"
+            sizes={LOGBOOK_IMAGE_SIZES}
             priority
             className="mt-8 w-full rounded-sm"
           />
@@ -141,10 +140,10 @@ export default async function LogbookArticlePage({
             Quiet electric Viking longships, right on the Poulsbo waterfront.
           </p>
           <Link
-            href={cta.href}
+            href={bookingHref}
             className="neon-btn mt-6 inline-flex rounded-sm px-7 py-2.5 text-sm"
           >
-            {cta.label}
+            Book a voyage
           </Link>
         </aside>
       </article>

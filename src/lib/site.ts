@@ -6,7 +6,7 @@ export const SITE_TITLE =
   "Electric Boat Rentals in Poulsbo, WA | Little Norway Boats";
 
 export const SITE_DESCRIPTION =
-  "Rent a Viking-themed electric Duffy boat in Poulsbo, WA. Quiet Liberty Bay harbor cruises, sunset sails, and dog-friendly voyages with Little Norway Boats.";
+  "Rent a Viking-themed electric Duffy boat in Poulsbo, WA. Self-captained Liberty Bay harbor cruises for up to 10 guests, no boating experience required.";
 
 export const SITE_AREA = "D Dock, 18809 Front St NE, Poulsbo, WA 98370";
 
@@ -39,6 +39,13 @@ export const OG_IMAGE = {
   height: 630,
   alt: "Poulsbo's waterfront on Liberty Bay reflected in calm water",
 } as const;
+
+/** A page's `openGraph` replaces the layout's instead of merging, so spread this into each one. */
+export const OPEN_GRAPH_DEFAULTS = {
+  locale: "en_US",
+  siteName: SITE_NAME,
+  images: [OG_IMAGE],
+};
 
 function originFromEnv(): string {
   const explicit = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");

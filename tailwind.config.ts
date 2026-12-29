@@ -100,8 +100,7 @@ const config = {
     extend: {
       colors,
       fontFamily: {
-        display: ["var(--font-display)", "ui-serif", "Georgia", "serif"],
-        sans: ["var(--font-body)", "ui-serif", "Georgia", "serif"],
+        sans: ["var(--font-alegreya)", "Palatino", "Georgia", "serif"],
         alegreya: ["var(--font-alegreya)", "Palatino", "Georgia", "serif"],
         "alegreya-sans": [
           "var(--font-alegreya-sans)",

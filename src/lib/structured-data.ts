@@ -1,5 +1,4 @@
 import { socialImage } from "./images";
-import { voyagePackages } from "./packages";
 import { faqs } from "./faqs";
 import type { LogbookArticle } from "./logbook";
 import { logbookArticlePath } from "./paths";
@@ -33,12 +32,13 @@ export function organizationJsonLd() {
         publisher: { "@id": `${siteUrl}/#business` },
       },
       {
-        "@type": ["LocalBusiness", "BoatRental", "TouristAttraction"],
+        "@type": ["LocalBusiness", "TouristAttraction"],
         "@id": `${siteUrl}/#business`,
         name: SITE_NAME,
         url: `${siteUrl}/`,
         description: SITE_DESCRIPTION,
         image: absoluteUrl(OG_IMAGE.url),
+        logo: absoluteUrl("/icon.png"),
         telephone: SITE_PHONE,
         address: {
           "@type": "PostalAddress",
@@ -59,16 +59,6 @@ export function organizationJsonLd() {
           },
         },
         sameAs: [INSTAGRAM_URL, FACEBOOK_URL, YOUTUBE_URL],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Voyage packages",
-          itemListElement: voyagePackages.map((item) => ({
-            "@type": "Offer",
-            name: item.name,
-            description: `${item.length}. ${item.detail}`,
-            url: absoluteUrl(`/?package=${item.slug}#booking`),
-          })),
-        },
       },
     ],
   };

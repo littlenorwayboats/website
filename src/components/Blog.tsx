@@ -41,7 +41,7 @@ function ArticleTeaser({ entry }: { entry: LogbookEntry }) {
           <OptimizedImage
             src={entry.image}
             alt=""
-            sizes="(min-width: 48rem) 48rem, 100vw"
+            sizes="(min-width: 48rem) 46rem, calc(100vw - 2rem)"
             className="aspect-[16/9] w-full object-cover"
           />
         </Link>
@@ -50,14 +50,14 @@ function ArticleTeaser({ entry }: { entry: LogbookEntry }) {
         <p className="text-sm font-bold tracking-label text-iron uppercase">
           <time dateTime={entry.date}>{formatLogbookDate(entry.date)}</time>
         </p>
-        <h3
+        <h2
           id={`${entry.slug}-title`}
           className="mt-2 text-2xl font-bold text-norse-950"
         >
           <Link href={href} className="hover:text-rust">
             {entry.title}
           </Link>
-        </h3>
+        </h2>
         <TagList tags={entry.tags} />
         {entry.description ? (
           <p className="mt-3 font-alegreya-sans text-norse-950">
@@ -88,12 +88,12 @@ function Note({ entry }: { entry: LogbookEntry }) {
       >
         {formatLogbookDate(entry.date)}
       </time>
-      <h3
+      <h2
         id={`${entry.slug}-title`}
         className="mt-2 text-2xl font-bold text-norse-950"
       >
         {entry.title}
-      </h3>
+      </h2>
       <TagList tags={entry.tags} />
       <div
         className="logbook-prose mt-4"

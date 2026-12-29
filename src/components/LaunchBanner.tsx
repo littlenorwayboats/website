@@ -1,7 +1,7 @@
-import { SITE_LAUNCHED } from "@/lib/preview";
+import { publicConfig } from "@/lib/config";
 
 export function LaunchBanner() {
-  if (SITE_LAUNCHED) return null;
+  if (!publicConfig.showLaunchNotices) return null;
 
   return (
     <div

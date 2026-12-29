@@ -31,22 +31,6 @@ export function Footer() {
             {SITE_AREA}
             <br />
             Exact dock directions arrive with your booking confirmation.
-            <br />
-            <a
-              className="mt-2 inline-block hover:text-rust"
-              href={INSTAGRAM_URL}
-              rel="noreferrer noopener"
-            >
-              Instagram @littlenorwayboats
-            </a>
-            <br />
-            <a
-              className="mt-2 inline-block hover:text-rust"
-              href={FACEBOOK_URL}
-              rel="noreferrer noopener"
-            >
-              Facebook
-            </a>
           </address>
         </div>
         <nav aria-label="Footer">

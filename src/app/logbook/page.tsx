@@ -3,16 +3,16 @@ import { About } from "@/components/About";
 import { Blog } from "@/components/Blog";
 import { Gallery } from "@/components/Gallery";
 import { LogbookTabs } from "@/components/LogbookTabs";
-import { robotsFor } from "@/lib/preview";
+import { OPEN_GRAPH_DEFAULTS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Logbook",
+  title: "Logbook: Poulsbo & Liberty Bay Guides",
   description:
-    "Photos and news from Little Norway Boats: electric longships, harbor cruises, and Viking-themed Duffy rentals on Liberty Bay.",
+    "Local guides, photos, and news from Little Norway Boats: Poulsbo trip planning, Liberty Bay wildlife, and Viking-themed electric boat rentals.",
   alternates: {
     canonical: "/logbook/",
   },
-  robots: robotsFor("/logbook"),
+  openGraph: { ...OPEN_GRAPH_DEFAULTS, type: "website", url: "/logbook/" },
 };
 
 export default function LogbookPage() {

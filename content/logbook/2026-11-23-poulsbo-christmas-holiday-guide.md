@@ -1,5 +1,6 @@
 ---
 type: article
+seoTitle: Christmas in Poulsbo 2026: Events & Getting Here
 tags: News, Downtown Poulsbo
 description: Plan a Poulsbo Christmas day trip for 2026—tree lighting, Julefest, Nordic Santa, the lighted ships parade, and the seasonal FRS Clipper from Seattle.
 image: /images/blog/poulsbo-marina-olympic-mountains-sunrise.jpg

@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { Features } from "@/components/Features";
 import { HashScroll } from "@/components/HashScroll";
+import { PhotoCards } from "@/components/PhotoCards";
 import { SimpleBooking } from "@/components/SimpleBooking";
 import MailingList from "@/components/MailingList";
-import { SITE_LAUNCHED } from "@/lib/preview";
-import { SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
+import { publicConfig } from "@/lib/config";
+import { OPEN_GRAPH_DEFAULTS, SITE_DESCRIPTION, SITE_TITLE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: {
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  openGraph: { ...OPEN_GRAPH_DEFAULTS, type: "website", url: "/" },
 };
 
 export default function Home() {
@@ -23,8 +25,9 @@ export default function Home() {
       <HashScroll />
       <Hero />
       <Features />
+      <PhotoCards />
       <SimpleBooking />
-      {SITE_LAUNCHED ? null : (
+      {publicConfig.showLaunchNotices && (
         <section
           aria-labelledby="mailing-list-heading"
           className="bg-norse-900 px-4 py-16 texture-noise"

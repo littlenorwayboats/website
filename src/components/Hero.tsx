@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { bookingHref } from "@/lib/nav";
 import { withBasePath } from "@/lib/paths";
 import { LaunchBanner } from "./LaunchBanner";
@@ -48,7 +48,7 @@ function HeroPoster({ decorative = false }: { decorative?: boolean }) {
   );
 }
 
-export function Hero({ action }: { action?: ReactNode }) {
+export function Hero() {
   const underlayRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -121,21 +121,19 @@ export function Hero({ action }: { action?: ReactNode }) {
           <p className="mx-auto mt-5 max-w-[24rem] text-lg leading-7 text-balance text-parchment">
           Rent your own Viking-themed electric Duffy boat from the Port of Poulsbo. Hourly self-captained rentals for up to 10 guests.{" "}
             <a
-              href={withBasePath("/faq#no-experience")}
+              href={withBasePath("/faq/#no-experience")}
               className="text-gold-bright"
             >
               No experience required.
             </a>
           </p>
           <div className="mt-7">
-            {action ?? (
-              <a
-                href={withBasePath(bookingHref)}
-                className="neon-btn inline-flex rounded-sm px-7 py-2.5 text-sm"
-              >
-                Book Your Odyssey
-              </a>
-            )}
+            <a
+              href={withBasePath(bookingHref)}
+              className="neon-btn inline-flex rounded-sm px-7 py-2.5 text-sm"
+            >
+              Book Your Odyssey
+            </a>
           </div>
         </HeroParallax>
       </section>

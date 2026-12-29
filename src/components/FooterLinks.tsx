@@ -1,17 +1,10 @@
-"use client";
-
 import Link from "next/link";
-import { useLivePreview } from "./PreviewProvider";
-import { bookingHref, signupHref, visibleNavLinks } from "@/lib/nav";
+import { bookingHref, navLinks } from "@/lib/nav";
 import { withBasePath } from "@/lib/paths";
 
-export function FooterLinks() {
-  const isLive = useLivePreview();
-  const cta = isLive
-    ? { href: bookingHref, label: "Book Now" }
-    : { href: signupHref, label: "Sign Up" };
-  const links = [...visibleNavLinks(isLive), cta];
+const links = [...navLinks, { href: bookingHref, label: "Book Now" }];
 
+export function FooterLinks() {
   return (
     <ul className="mt-3 columns-2 gap-6 text-sm">
       {links.map((link) => (

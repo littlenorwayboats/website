@@ -185,6 +185,7 @@ function writeSvg(file, entries) {
   console.log(`wrote ${entries.length} paths to public/images/${file}`);
 }
 
+// Re-run `npx svgo -p 1 --multipass` on both files afterwards; the committed copies are compressed.
 writeSvg("logo-color.svg", measured);
 // Same outlines as the coloured artwork, so the hover crossfade does not shift the lines.
 writeSvg(

@@ -20,10 +20,8 @@ import {
   scrollProgressToBooking,
 } from "./bookingProgress";
 import { scrollToBooking } from "./HashScroll";
-import { useLivePreview } from "./PreviewProvider";
-import { bookingHref, visibleNavLinks, type NavLink } from "@/lib/nav";
+import { bookingHref, navLinks, type NavLink } from "@/lib/nav";
 import { withBasePath } from "@/lib/paths";
-import { INSTAGRAM_URL } from "@/lib/site";
 
 const BAR_PADDING = 16;
 const NAV_GAP = 24;
@@ -103,7 +101,7 @@ function useHomeBarAnimation({
   rightRef,
   setColored,
   setCtaShifted,
-  /** Recache layout when the CTA label or mobile menu changes width. */
+  /** Recache layout when the mobile menu opens or closes. */
   layoutKey,
 }: {
   isHome: boolean;
@@ -312,17 +310,12 @@ export function Header() {
   const [ctaShiftedOut, setCtaShiftedOut] = useLatchedBoolean(false);
   const menuId = useId();
   const pathname = usePathname();
-  const isLive = useLivePreview();
-  const cta = isLive
-    ? { href: withBasePath(bookingHref), label: "Book Now", rel: undefined }
-    : { href: INSTAGRAM_URL, label: "Follow Along", rel: "noreferrer noopener" };
 
   const barRef = useRef<HTMLDivElement>(null);
   const logoRef = useRef<HTMLAnchorElement>(null);
   const navRef = useRef<HTMLElement>(null);
   const rightRef = useRef<HTMLDivElement>(null);
 
-  const links = visibleNavLinks(isLive);
   const currentPath = normalizePath(pathname);
   const isHome = currentPath === "/";
 
@@ -335,7 +328,7 @@ export function Header() {
     rightRef,
     setColored,
     setCtaShifted: setCtaShiftedOut,
-    layoutKey: `${open}:${cta.label}`,
+    layoutKey: String(open),
   });
 
   function close() {
@@ -343,9 +336,9 @@ export function Header() {
   }
 
   function onBookingClick(event: MouseEvent<HTMLAnchorElement>) {
-    if (!isLive || !isHome) return;
-    event.preventDefault();
     close();
+    if (!isHome) return;
+    event.preventDefault();
     scrollToBooking("smooth");
     const url = new URL(window.location.href);
     window.history.pushState(null, "", `${url.pathname}${url.search}#booking`);
@@ -385,7 +378,7 @@ export function Header() {
           aria-label="Primary"
           className="absolute inset-y-0 right-[calc(1rem+8.5rem)] z-10 my-auto hidden h-fit will-change-transform lg:block"
         >
-          <NavList links={links} currentPath={currentPath} />
+          <NavList links={navLinks} currentPath={currentPath} />
         </nav>
 
         <div
@@ -393,14 +386,13 @@ export function Header() {
           className="absolute inset-y-0 right-4 z-20 my-auto flex h-fit items-center gap-3 will-change-transform"
         >
           <a
-            href={cta.href}
-            rel={cta.rel}
-            onClick={isLive ? onBookingClick : undefined}
+            href={withBasePath(bookingHref)}
+            onClick={onBookingClick}
             aria-hidden={ctaShiftedOut || undefined}
             inert={ctaShiftedOut || undefined}
             className="neon-btn hidden rounded-sm px-3.5 py-1.5 text-sm lg:inline-flex"
           >
-            {cta.label}
+            Book Now
           </a>
 
           <button
@@ -430,7 +422,7 @@ export function Header() {
           <div className="mobile-menu-panel overflow-y-auto border-t border-black/40 bg-steel px-4 py-4 shadow-nav">
             <nav aria-label="Mobile">
               <ul className="flex flex-col gap-2">
-                {links.map((link) => (
+                {navLinks.map((link) => (
                   <li key={link.href}>
                     <Link
                       href={link.href}
@@ -448,12 +440,11 @@ export function Header() {
                 ))}
                 <li>
                   <a
-                    href={cta.href}
-                    rel={cta.rel}
-                    onClick={isLive ? onBookingClick : close}
+                    href={withBasePath(bookingHref)}
+                    onClick={onBookingClick}
                     className="neon-btn mt-2 inline-flex w-full justify-center rounded-sm px-4 py-3 text-base"
                   >
-                    {cta.label}
+                    Book Now
                   </a>
                 </li>
               </ul>

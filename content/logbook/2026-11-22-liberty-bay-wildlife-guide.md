@@ -1,5 +1,6 @@
 ---
 type: article
+seoTitle: Liberty Bay Wildlife Guide: Seals, Eagles & More
 tags: Wildlife, Boating
 description: A boater’s guide to marine mammals, birds, and shoreline life in Liberty Bay, Poulsbo—where to look, best seasons, and how often you might spot each species.
 image: /images/gallery/seal-in-liberty-bay.jpg
