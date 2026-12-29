@@ -3,7 +3,7 @@
 import { FormEvent } from "react";
 import { ContactEmailLink } from "./ContactEmailLink";
 import { contactMailtoHref } from "@/lib/contact-email";
-import { INSTAGRAM_URL, SITE_AREA } from "@/lib/site";
+import { FACEBOOK_URL, INSTAGRAM_URL, SITE_AREA } from "@/lib/site";
 
 export function Contact() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -32,7 +32,7 @@ export function Contact() {
           </h1>
           <p className="mt-4 max-w-md text-mist">
             Questions about a voyage, a private event, or accessibility aboard?
-            Email the crew or reach us on Instagram.
+            Email the crew or reach us on social media.
           </p>
           <address className="mt-8 not-italic text-parchment">
             <p className="text-sm font-bold tracking-section text-gold uppercase">
@@ -56,6 +56,14 @@ export function Contact() {
                 rel="noreferrer noopener"
               >
                 Instagram @littlenorwayboats
+              </a>
+              <br />
+              <a
+                className="mt-2 inline-block hover:text-rust"
+                href={FACEBOOK_URL}
+                rel="noreferrer noopener"
+              >
+                Facebook
               </a>
             </p>
           </address>
