@@ -1,7 +1,8 @@
 ---
 type: article
+seoTitle: Liberty Bay Boat Rental Guide: What to Know in Poulsbo
 tags: Boating, Trip Planning
-description: Everything first-timers need to know about renting an electric Viking longship on Liberty Bay in Poulsbo, WA: who can drive, what to bring, and how the day works.
+description: First-timer's guide to renting an electric Viking longship on Liberty Bay in Poulsbo, WA—who can drive, what to bring, parking, and how your cruise works.
 image: /images/blog/little-norway-boats.jpg
 imageAlt: A Viking-themed electric cruiser passing the harbor with guests aboard
 ---

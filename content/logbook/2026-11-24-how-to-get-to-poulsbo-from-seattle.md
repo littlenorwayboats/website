@@ -1,5 +1,6 @@
 ---
 type: article
+seoTitle: How to Get to Poulsbo from Seattle: Ferry vs. Driving
 tags: Trip Planning, Family
 description: Ferry vs. driving from Seattle to Poulsbo—Bainbridge Island ferry tips, Tacoma Narrows route, fares, timing, and which option fits your trip.
 image: /images/blog/bainbridge-island-ferry-ride-at-sunset.jpg

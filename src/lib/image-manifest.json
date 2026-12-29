@@ -54,6 +54,15 @@
       1920
     ]
   },
+  "/images/blog/february-moon-over-poulsbo.jpg": {
+    "width": 1024,
+    "height": 768,
+    "widths": [
+      640,
+      828,
+      1024
+    ]
+  },
   "/images/blog/liberty-bay-eagle.jpg": {
     "width": 2220,
     "height": 1458,
@@ -110,6 +119,15 @@
       640,
       828,
       960
+    ]
+  },
+  "/images/blog/sogno-di-vino-fireplace.webp": {
+    "width": 1024,
+    "height": 576,
+    "widths": [
+      640,
+      828,
+      1024
     ]
   },
   "/images/blog/sunset-with-mountains.JPG": {
