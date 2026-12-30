@@ -3,7 +3,12 @@
 import { FormEvent } from "react";
 import { ContactEmailLink } from "./ContactEmailLink";
 import { contactMailtoHref } from "@/lib/contact-email";
-import { FACEBOOK_URL, INSTAGRAM_URL, SITE_AREA } from "@/lib/site";
+import {
+  DOCK_MAP_URL,
+  FACEBOOK_URL,
+  INSTAGRAM_URL,
+  SITE_AREA,
+} from "@/lib/site";
 
 export function Contact() {
   function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -39,7 +44,7 @@ export function Contact() {
               Address
             </p>
             <p className="mt-2">
-              <a className="underline" href="https://maps.app.goo.gl/XjWCvHrNLzANRiK98" target="_blank" rel="noreferrer noopener">{SITE_AREA}</a>
+              <a className="underline" href={DOCK_MAP_URL} target="_blank" rel="noreferrer noopener">{SITE_AREA}</a>
               <br />
               Exact dock directions arrive with your booking confirmation.
             </p>

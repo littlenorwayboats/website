@@ -2,6 +2,7 @@
 
 import { useBookingBoltFilled } from "./Booking";
 import { BookingWidget } from "./BookingWidget";
+import { DockLocation } from "./DockLocation";
 import { HelmetDesign } from "./HelmetDesign";
 import { LightningBolt } from "./LightningBolt";
 
@@ -32,6 +33,7 @@ export function SimpleBooking() {
           <BookingWidget namespace={CAL_NAMESPACE} calLink={CAL_LINK} />
         </div>
       </div>
+      <DockLocation />
       <div className="mt-12 flex justify-center text-norse-950" aria-hidden="true">
         <HelmetDesign />
       </div>

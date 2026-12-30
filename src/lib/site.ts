@@ -26,6 +26,11 @@ export const SITE_GEO = {
   longitude: -122.64699,
 } as const;
 
+/** Google Maps pin for the slip. DOCK_COORDINATES is the same spot, for the embedded map. */
+export const DOCK_MAP_URL = "https://maps.app.goo.gl/XjWCvHrNLzANRiK98";
+
+export const DOCK_COORDINATES = "47.732853,-122.647188";
+
 export const INSTAGRAM_URL = "https://www.instagram.com/littlenorwayboats";
 
 export const FACEBOOK_URL =
