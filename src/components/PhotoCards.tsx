@@ -1,3 +1,4 @@
+import { ImageLightbox } from "./ImageLightbox";
 import { OptimizedImage } from "./OptimizedImage";
 
 const photos = [
@@ -30,7 +31,7 @@ export function PhotoCards() {
       <ul className="mx-auto grid max-w-6xl gap-6 md:grid-cols-3">
         {photos.map((photo) => (
           <li key={photo.src} className="surface-card p-4">
-            <div className="overflow-hidden rounded-xl">
+            <ImageLightbox src={photo.src} alt={photo.alt}>
               <OptimizedImage
                 src={photo.src}
                 alt={photo.alt}
@@ -39,7 +40,7 @@ export function PhotoCards() {
                 sizes="(min-width: 1184px) 336px, (min-width: 768px) 30vw, calc(100vw - 4rem)"
                 className={`aspect-4/3 w-full ${photo.imageClassName}`}
               />
-            </div>
+            </ImageLightbox>
           </li>
         ))}
       </ul>

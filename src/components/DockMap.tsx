@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import longshipMarker from "@/assets/longship-marker.webp";
 import { publicConfig } from "@/lib/config";
 import {
   DOCK_COORDINATES,
@@ -13,7 +14,6 @@ import {
 const PALETTE = {
   norse700: "#3a4e5c",
   norse950: "#1c2832",
-  goldBright: "#f8f2e8",
   rust: "#9a5234",
   iron: "#6a6560",
 } as const;
@@ -21,12 +21,16 @@ const PALETTE = {
 const [dockLat, dockLng] = DOCK_COORDINATES.split(",").map(Number);
 const DOCK_POSITION = { lat: dockLat, lng: dockLng };
 
-const PIN_ICON_URL = `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(
-  `<svg xmlns="http://www.w3.org/2000/svg" width="36" height="46" viewBox="0 0 36 46">
-    <path d="M18 2C9.716 2 3 8.716 3 17c0 10.5 15 27 15 27s15-16.5 15-27C33 8.716 26.284 2 18 2z" fill="${PALETTE.rust}" stroke="${PALETTE.goldBright}" stroke-width="2.5"/>
-    <circle cx="18" cy="17" r="5.5" fill="${PALETTE.goldBright}"/>
-  </svg>`,
-)}`;
+const MARKER_ICON = {
+  // Exported at 4x from longship-marker.svg, which is 95 KB: too heavy for an icon this small.
+  url: longshipMarker.src,
+  // Above 54px tall it covers the Brass Kraken label, the landmark we point people to.
+  width: 33,
+  height: 40,
+  // Bottom of the keel, which points at the dock.
+  anchorX: 16,
+  anchorY: 40,
+} as const;
 
 interface MapTypeStyle {
   featureType?: string;
@@ -368,9 +372,9 @@ export function DockMap() {
             map,
             title: `${SITE_NAME} — Port of Poulsbo, D Dock`,
             icon: {
-              url: PIN_ICON_URL,
-              scaledSize: new SizeCtor(36, 46),
-              anchor: new PointCtor(18, 44),
+              url: MARKER_ICON.url,
+              scaledSize: new SizeCtor(MARKER_ICON.width, MARKER_ICON.height),
+              anchor: new PointCtor(MARKER_ICON.anchorX, MARKER_ICON.anchorY),
             },
           });
 
@@ -405,7 +409,9 @@ export function DockMap() {
   return (
     <div
       ref={wrapperRef}
-      className="relative aspect-4/3 overflow-hidden rounded-xl border border-iron/35 bg-norse-700 sm:aspect-16/9"
+      // Same proportions as the marina map image (1382x840) so the two match in height when
+      // stacked; from md up they sit side by side and this stretches to the image's height.
+      className="relative aspect-[1382/840] overflow-hidden rounded-xl border border-iron/35 bg-norse-700 md:aspect-auto"
     >
       <div
         ref={mapContainerRef}

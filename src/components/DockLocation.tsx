@@ -1,6 +1,12 @@
 import { DockMap } from "./DockMap";
+import { ImageLightbox } from "./ImageLightbox";
 import { OptimizedImage } from "./OptimizedImage";
 import { DOCK_MAP_URL, SITE_AREA } from "@/lib/site";
+
+const MARINA_MAP = {
+  src: "/images/blog/port-of-poulsbo.png",
+  alt: "Marina map of the Port of Poulsbo, with our slip on D Dock circled beside the Brass Kraken",
+};
 
 export function DockLocation() {
   return (
@@ -10,18 +16,22 @@ export function DockLocation() {
       </h2>
       <p className="mx-auto mt-3 max-w-xl text-center text-iron">
         We&rsquo;re on D Dock at the Port of Poulsbo, right in front of the
-        Brass Kraken. Our slip is circled in red.
+        Brass Kraken. Our slip is shown in the map below and circled in red on the right.
       </p>
-      <div className="mt-8 flex flex-col gap-6">
+      <div className="mt-8 grid gap-6 md:grid-cols-2">
         <DockMap />
-        <div className="overflow-hidden rounded-xl border border-iron/35">
+        <ImageLightbox
+          src={MARINA_MAP.src}
+          alt={MARINA_MAP.alt}
+          className="border border-iron/35"
+        >
           <OptimizedImage
-            src="/images/blog/port-of-poulsbo.png"
-            alt="Marina map of the Port of Poulsbo, with our slip on D Dock circled beside the Brass Kraken"
-            sizes="(min-width: 960px) 816px, calc(100vw - 5rem)"
+            src={MARINA_MAP.src}
+            alt={MARINA_MAP.alt}
+            sizes="(min-width: 928px) 396px, (min-width: 768px) calc(50vw - 4.25rem), calc(100vw - 5rem)"
             className="block h-auto w-full"
           />
-        </div>
+        </ImageLightbox>
       </div>
       <p className="mt-6 text-center text-norse-950">
         {SITE_AREA}

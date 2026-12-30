@@ -22,14 +22,14 @@ export const SITE_ADDRESS = {
 export const SITE_PHONE = "+1-360-755-8552";
 
 export const SITE_GEO = {
-  latitude: 47.73358,
-  longitude: -122.64699,
+  latitude: 47.732883,
+  longitude: -122.647126,
 } as const;
 
 /** Google Maps pin for the slip. DOCK_COORDINATES is the same spot, for the embedded map. */
 export const DOCK_MAP_URL = "https://maps.app.goo.gl/XjWCvHrNLzANRiK98";
 
-export const DOCK_COORDINATES = "47.732853,-122.647188";
+export const DOCK_COORDINATES = "47.732883,-122.647126";
 
 export const INSTAGRAM_URL = "https://www.instagram.com/littlenorwayboats";
 
